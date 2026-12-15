@@ -147,14 +147,69 @@ body {
 }
 
 /* Long-form posts get a near-solid panel so body text stays easy to read. */
-/* Neon cursor trail canvas (CursorTrail.astro); never blocks clicks. */
-.cursor-trail {
+/* Dot + ring cursor with a trailing background glow (CursorTrail.astro); never blocks clicks. */
+.cursor-fx {
   position: fixed;
   inset: 0;
   z-index: 300;
-  width: 100%;
-  height: 100%;
   pointer-events: none;
+}
+
+.cursor-fx__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--color-accent), transparent 55%) 0%,
+    color-mix(in oklch, var(--color-accent), transparent 100%) 70%
+  );
+  filter: blur(40px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.cursor-fx__ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-accent);
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.cursor-fx__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: translate3d(0, 0, 0);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.cursor-fx.is-active .cursor-fx__glow,
+.cursor-fx.is-active .cursor-fx__ring,
+.cursor-fx.is-active .cursor-fx__dot {
+  opacity: 1;
+}
+
+.cursor-fx.is-active .cursor-fx__glow {
+  opacity: 0.6;
 }
 
 .glass-panel.is-reading {
